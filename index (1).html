@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suman, sirf tumhare liye 🌙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f4cf8b;--rose:#ff8fab;--text:#fdeff4;--soft:#e7c9d6;--glass:rgba(255,255,255,.08);--edge:rgba(244,207,139,.38);box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;color:var(--text);font:400 16px/1.7 "Poppins",system-ui,sans-serif;overflow-x:hidden;
+background:radial-gradient(circle at 80% 8%,#5b1f4d 0,transparent 40%),radial-gradient(circle at 10% 90%,#3a1448 0,transparent 45%),linear-gradient(160deg,#150a1c,#2a0f2e 60%,#1b0c26) fixed;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.star{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;pointer-events:none;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.08;transform:scale(.6)}}
+h1,h2{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);text-align:center;line-height:1.15;margin:.2em 0;font-weight:700}
+h1{font-size:clamp(2.2rem,9vw,3.2rem)}h2{font-size:clamp(1.8rem,7vw,2.3rem)}
+header{position:sticky;top:0;z-index:30;background:rgba(21,10,28,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
+.bar{max-width:580px;margin:0 auto;padding:9px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+main{max-width:580px;margin:0 auto;padding:8px 14px 90px;position:relative;z-index:2}
+.page{display:none}.page.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:28px;padding:26px 20px;margin:16px 0;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.lead{color:var(--soft);font-size:15px;margin:6px 0 14px}
+.btn,.pill{font:500 15px "Poppins",sans-serif;color:#2b0f26;background:linear-gradient(135deg,#ffc2d4,#f4cf8b);border:0;border-radius:999px;padding:11px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(255,143,171,.3);transition:transform .15s}
+.btn:active,.pill:active{transform:scale(.95)}
+.pill{padding:7px 14px;font-size:13px;background:var(--glass);color:var(--text);border:1px solid var(--edge);box-shadow:none}
+.btn.ghost{background:var(--glass);color:var(--text);border:1px solid var(--edge);box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.pager{display:flex;justify-content:space-between;gap:10px}
+.moon{font-size:74px;display:block;animation:fl 4s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(244,207,139,.55))}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:480px){.grid.two{grid-template-columns:1fr 1fr}}
+.tile{background:var(--glass);border:1px solid var(--edge);border-radius:22px;padding:18px 14px;cursor:pointer;text-align:center;min-width:0;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .e{font-size:34px;display:block}.tile b{font:700 1.25rem "Cormorant Garamond",serif;color:var(--gold);display:block;line-height:1.2}.tile small{color:var(--soft);font-size:12.5px}
+.tile.open{grid-column:1/-1;text-align:left}
+.paper{background:#fff4e8;color:#3b1a2b;border-radius:18px;padding:18px 18px;margin:12px 0;font:700 clamp(1.4rem,4.8vw,1.75rem)/1.4 "Caveat",cursive;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;box-shadow:inset 0 0 0 1px #f0cba0}
+.paper.c{text-align:center;display:grid;place-items:center;min-height:130px}
+.typing::after{content:"▍";color:#d4577f;animation:bl .7s steps(2,start) infinite}@keyframes bl{to{opacity:0}}
+.chips{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.chip{font:500 14px "Poppins";color:var(--text);background:var(--glass);border:1px solid var(--edge);border-radius:999px;padding:7px 16px;cursor:pointer}.chip.on{background:linear-gradient(135deg,#ffc2d4,#f4cf8b);color:#2b0f26;border-color:transparent}
+.flip{min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.flip p{margin:0;color:var(--text);font-size:15px}
+.wish{display:flex;gap:12px;align-items:center;text-align:left;background:var(--glass);border:1px solid var(--edge);border-radius:18px;padding:13px 15px;margin:10px 0;cursor:pointer}
+.wish .h{font-size:24px;filter:grayscale(1);opacity:.5;transition:.3s}
+.wish.on{background:rgba(255,143,171,.18);border-color:var(--rose)}.wish.on .h{filter:none;opacity:1;transform:scale(1.2)}
+.orb{width:136px;height:136px;border-radius:50%;font-size:64px;border:0;background:radial-gradient(circle at 35% 30%,#ffd6e3,#ff7da3);box-shadow:0 0 40px rgba(255,125,163,.5);cursor:pointer;margin:8px auto;display:block}
+.orb:active{transform:scale(.9)}
+.cnt{display:inline-block;border:1px solid var(--edge);border-radius:999px;padding:4px 16px;color:var(--gold);font-weight:500}
+.seal{font-size:68px;background:none;border:0;cursor:pointer;animation:fl 3s ease-in-out infinite}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--gold);color:#2b0f26;border-radius:999px;padding:9px 18px;font-weight:500;font-size:14px;z-index:60;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.fx{position:fixed;pointer-events:none;z-index:50;font-size:28px;bottom:-50px;animation:rise ease-out forwards}
+@keyframes rise{to{transform:translateY(-115vh) translateX(20px)}}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <button class="pill" id="homeBtn">🌙 Suman</button>
+  <div style="display:flex;gap:8px">
+    <button class="pill" id="musicBtn">🎵 Gaana</button>
+    <button class="pill" id="pickBtn">🎶 Apna song</button>
+  </div>
+</div></header>
+<input type="file" id="songFile" accept="audio/*" hidden>
+<audio id="aud" loop></audio>
+
+<main>
+<section class="page on" id="p0"><div class="card">
+  <span class="moon">🌙</span>
+  <h1>Suman, ye sirf tumhare liye hai</h1>
+  <p class="lead">Jab tum thodi weak ho aur main thoda door, tab maine socha ki main tumhe kuch aisa dun jo tum jab chaho khol sako. Ek chhoti si duniya, jisme sirf main hoon, tum ho, aur hamari baatein.</p>
+  <p class="lead">Pehle “🎵 Gaana” dabao. Phir dheere dheere, ek ek kamra kholti jao. 💗</p>
+  <button class="btn" id="start">Chalo shuru karein →</button>
+</div></section>
+
+<section class="page" id="p1"><div class="card"><h2>Open When…</h2><p class="lead">Jaisa mood ho, waisa letter kholo. Har ek sirf tumhare liye likha hai.</p><div class="grid two" id="envs"></div></div><div class="pager"></div></section>
+
+<section class="page" id="p2"><div class="card"><h2>Tumhare Baare Mein</h2><p class="lead">Wo cheezein jo main tumhe aksar batana bhool jaata hoon. Har card pe tap karo.</p><div class="grid two" id="rs"></div></div><div class="pager"></div></section>
+
+<section class="page" id="p3"><div class="card"><h2>Raat Ki Baatein</h2><p class="lead">Jab sab so jaaye aur sirf hum jaagein. Mood chuno, phir ek baat nikalo.</p>
+  <div class="chips" id="modes"></div>
+  <div class="paper c" id="nt">Neeche button dabao, meri ek baat tumhare naam. 🌙</div>
+  <div class="row"><button class="btn" id="nb">Ek aur baat 💌</button><button class="btn ghost" id="nc">📋 Copy</button></div>
+</div><div class="pager"></div></section>
+
+<section class="page" id="p4"><div class="card"><h2>Jab Tum Theek Ho Jaogi</h2><p class="lead">Meri pending list. Jo pasand aaye, us pe tap karo, wo promise pakka ho jayega.</p><div id="ws"></div><p class="lead" id="wp"></p>
+  <div class="row"><button class="btn ghost" id="wc">📋 Karan ko bata do</button></div>
+</div><div class="pager"></div></section>
+
+<section class="page" id="p5"><div class="card"><h2>Ek Hug Bhejo</h2><p class="lead">Teddy ko dabao. Jitni baar dabaogi, utni baar mujhe mehsoos hoga.</p>
+  <div class="cnt" id="hc">💗 0 hugs</div>
+  <button class="orb" id="hug" aria-label="Hug bhejo">🧸</button>
+  <div class="paper c" id="hs" style="min-height:90px">Tap karo, ek hug aur ek chhota sa kiss aa raha hai. 😘</div>
+  <h2 style="font-size:1.5rem">Mujhe reply bhejo</h2><p class="lead">Tap karke copy karo, phir chat mein paste kar do.</p><div class="grid" id="rep"></div>
+</div><div class="pager"></div></section>
+
+<section class="page" id="p6"><div class="card"><h2>Aakhri Letter</h2><p class="lead">Ye sabse zaroori hai. Jab akeli ho aur dil kare, tab kholna.</p>
+  <button class="seal" id="seal" aria-label="Letter kholo">💌</button>
+  <div class="paper" id="fl">Envelope band hai. Tap karo.</div>
+</div><div class="pager"></div></section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const SONG_URL="DILRUBA.mp3"; // apna mp3 song.mp3 naam se repo mein daalo, aur yahan "song.mp3" likho
+
+if(!RM)for(let i=0;i<34;i++){const s=document.createElement("span");s.className="star";s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:${Math.random()*3}s;transform:scale(${.6+Math.random()})`;document.body.appendChild(s)}
+
+/* navigation */
+const N=7,names=["Welcome","Open When","Tumhare Baare Mein","Raat Ki Baatein","Pending List","Hugs","Last Letter"];
+const go=i=>location.hash="p"+i;
+function route(){let i=parseInt((location.hash||"#p0").slice(2));if(!(i>=0&&i<N))i=0;document.querySelectorAll(".page").forEach((p,k)=>p.classList.toggle("on",k===i));scrollTo({top:0})}
+document.querySelectorAll(".pager").forEach(pg=>{const i=+pg.parentElement.id.slice(1);
+  pg.innerHTML=`<button class="btn ghost">← ${names[i-1]}</button><button class="btn ghost">${i==N-1?"Wapas shuru":names[i+1]+" →"}</button>`;
+  const b=pg.querySelectorAll("button");b[0].onclick=()=>go(i-1);b[1].onclick=()=>go(i==N-1?0:i+1)});
+$("#homeBtn").onclick=()=>go(0);$("#start").onclick=()=>{go(1);startMusic()};addEventListener("hashchange",route);
+
+/* helpers */
+let tt;function type(el,t,sp=24){clearTimeout(tt);if(RM){el.textContent=t;return}el.textContent="";el.classList.add("typing");let i=0;(function s(){if(!el.isConnected)return;el.textContent=t.slice(0,i++);if(i<=t.length)tt=setTimeout(s,sp);else el.classList.remove("typing")})()}
+let tm;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("show"),2400)}
+function copy(t,m){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(m)}catch(e){toast("Screenshot lekar Karan ko bhej do 💛")}a.remove()}
+function hearts(n=6){if(RM)return;for(let i=0;i<n;i++){const h=document.createElement("span");h.className="fx";h.textContent=pick(["💗","💖","💕","🌷","✨","😘"]);h.style.left=6+Math.random()*86+"vw";h.style.animationDuration=3+Math.random()*2+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),5500)}}
+const store=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* music: original soft lullaby (no copyrighted audio) or her own song */
+const aud=$("#aud");let ctx,master,playing=false,loopT,useFile=false,bar=0;
+const prog=[[196,246.94,293.66],[164.81,196,246.94],[220,261.63,329.63],[174.61,220,261.63]];
+const pent=[392,440,523.25,587.33,659.25,783.99];
+function note(f,t,d,v){const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function sched(){if(!playing||useFile)return;const t=ctx.currentTime+.05,c=prog[bar%4];
+  c.forEach(f=>note(f,t,4,.045));note(c[0]/2,t,4,.06);
+  const seq=[0,2,4,3,5,3,2,1];seq.forEach((k,i)=>{if((i+bar)%3!==2)note(pent[(k+bar)%6],t+i*.5,1.1,.035)});
+  bar++;loopT=setTimeout(sched,4000)}
+function startMusic(){if(playing)return;
+  if(useFile||SONG_URL){if(SONG_URL&&!aud.src)aud.src=SONG_URL;aud.volume=.6;aud.play().then(()=>{playing=true;ui()}).catch(()=>toast("Gaana chalane ke liye 🎵 dabao"));return}
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.9;
+    const d=ctx.createDelay(1);d.delayTime.value=.42;const fb=ctx.createGain();fb.gain.value=.38;master.connect(d);d.connect(fb);fb.connect(d);d.connect(ctx.destination);master.connect(ctx.destination)}
+  if(ctx.state==="suspended")ctx.resume();playing=true;sched();ui()}catch(e){}}
+function stopMusic(){playing=false;clearTimeout(loopT);aud.pause();ui()}
+const ui=()=>$("#musicBtn").textContent=playing?"🔊 Gaana":"🔇 Gaana";
+$("#musicBtn").onclick=()=>playing?stopMusic():startMusic();
+$("#pickBtn").onclick=()=>$("#songFile").click();
+$("#songFile").onchange=e=>{const f=e.target.files[0];if(!f)return;stopMusic();useFile=true;aud.src=URL.createObjectURL(f);startMusic();toast("Tumhara song chalu 🎶")};ui();
+
+/* open when */
+const envs=[
+["🤍","Jab haath mein dard ho","Suman,\n\nDard ko main tumse le nahi sakta, aur ye baat mujhe andar se todti hai. Par itna kar sakta hoon ki jab tak tum sahe, main tumhare saath jaagta rahun.\n\nEk kaam karna: aankhein band karo, ek gehri saans lo, aur socho ki meri hatheli tumhari hatheli ke upar rakhi hai. Halki si, bina daba. Dard bhi kabhi kabhi thak jaata hai, aur chala jaata hai.\n\nMain yahin hoon. Hamesha.\n— Karan"],
+["🥺","Jab meri yaad aaye","Yaad aa rahi hai na? Mujhe bhi. Itni ki kabhi kabhi phone haath mein lekar bas tumhari photo dekhta rehta hoon, aur phir khud pe hasta hoon ki main kitna pagal hoon.\n\nPar ek baat bataun? Ye yaad aana hi saboot hai ki hum kitne kareeb hain, doori mein bhi. Jab tum aankhein band karke mujhe sochti ho, main wahin hota hoon. Tumhare paas. Bahut paas. 😌\n\nCall karo. Ya na karo, main hi kar lunga.\n— Karan"],
+["🌙","Jab neend na aaye","Agar neend nahi aa rahi, toh takiya apni baaju mein rakho aur socho ki wo main hoon. Haan, thoda akad ke sota hoon main, par tum adjust kar lena.\n\nMain chahta hoon ki tumhari saansein meri saanson ke saath dheemi hon. Tumhara sar mere seene pe, aur meri ungliyan tumhare baalon mein. Neend ka asli ilaaj yahi hai.\n\nJab milenge, ye treatment live hoga. Abhi ke liye call pe aao, main kahani sunata hoon.\n\nShubh raatri, meri jaan 🌙"],
+["🌷","Jab khud ko weak feel ho","Weak ho? Haan, abhi body thodi thak gayi hai. Par Suman, jo ladki operation ke baad bhi muskura sakti hai, wo kamzor nahi hoti.\n\nAaram karo, aur ye kabhi mat sochna ki tum kisi pe bojh ho. Tum mere liye kabhi bojh nahi, mera sabse pyaara zimma ho.\n\nJitne din lagenge, lagne do. Main kahin nahi ja raha.\n— Karan"],
+["😄","Jab muskurana ho","Aankhein band karo aur wo din yaad karo jab hum bina wajah hanse the. Wo wala, jisme tumne mujhe halka sa dhakka bhi diya tha.\n\nMujhe ab bhi wo hansi sunai deti hai. Aur har baar lagta hai ki duniya ki sabse sundar awaaz mere kaano ke liye bani hai.\n\nHaso, meri jaan. Mere liye. Aur apne liye bhi."],
+["😏","Jab thodi naughty feel ho","Ohho, kya baat hai? Lagta hai meri yaad kuch zyada hi aa rahi hai.\n\nTheek hai, aaj main kuch nahi bolunga. Bas itna: jab tumhara haath poori tarah theek ho jayega, mere paas ek lambi list hai. Usme sabse upar likha hai, “Suman ko door se dekhna band karna.” Baaki ki list tumhe tab milegi jab hum akele honge, aur lights kuch kam hongi.\n\nAbhi ke liye aaram. Intezaar ka bhi apna maza hota hai na? 😉"]];
+let oe=null;
+function rEnv(){const g=$("#envs");g.innerHTML="";envs.forEach((e,i)=>{const d=document.createElement("div");d.className="tile"+(oe===i?" open":"");
+ if(oe!==i){d.innerHTML=`<span class="e">${e[0]}</span><b>${e[1]}</b><small>kholne ke liye tap karo</small>`;d.onclick=()=>{oe=i;rEnv();hearts(5);type($("#let"),e[2],20)}}
+ else{d.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${e[0]} ${e[1]}</b><button class="pill" id="cl">✕</button></div><div class="paper" id="let"></div><div class="row"><button class="btn ghost" id="cc">📋 Copy</button></div>`;
+  d.querySelector("#cl").onclick=ev=>{ev.stopPropagation();oe=null;rEnv()};d.querySelector("#cc").onclick=ev=>{ev.stopPropagation();copy(e[2],"Letter copy ho gaya 💌")}}
+ g.appendChild(d)})}
+rEnv();
+
+/* reasons */
+const rs=[["Tumhari hansi","Wo awaaz jo meri poori thakaan utaar deti hai. Din kitna bhi bhaari ho, ek baar tum hansti ho aur sab halka lagta hai."],["Tumhari himmat","Operation ke baad bhi tum meri fikar karti ho. Ye sirf tum kar sakti ho, aur isiliye main tumse itna alag-sa pyaar karta hoon."],["Tumhari aankhein","Inme dekhne ke baad main aksar bhool jaata hoon ki mujhe kya bolna tha. Ye jaadu hai ya meri kamzori, pata nahi."],["Mera naam, tumhari zubaan se","Jab tum Karan bolti ho, mujhe apna hi naam pehli baar khoobsurat lagta hai."],["Tumhara gussa","Haan, wo bhi. Naraaz hoti ho toh bhi pyaari lagti ho, aur mujhe manane mein sach mein maza aata hai. 😌"],["Tumhara saath","Tumhare saath khaamoshi bhi baat jaisi lagti hai. Aisa sukoon maine kahin nahi paaya."],["Tumhare haath","Jab ye poori tarah theek honge, mere haath inhe jaldi chhodne wale nahi hain. Pehle se bata raha hoon."],["Tumhari kami","Har shaam ye mujhe yaad dilati hai ki main tumse kitna pyaar karta hoon. Isliye shikayat nahi, bas intezaar hai."]];
+let ro={};function rRs(){const g=$("#rs");g.innerHTML="";rs.forEach((r,i)=>{const d=document.createElement("div");d.className="tile flip";
+ d.innerHTML=ro[i]?`<b>${r[0]}</b><p>${r[1]}</p>`:`<span class="e">💗</span><b>${r[0]}</b><small>tap karo</small>`;d.onclick=()=>{ro[i]=!ro[i];if(ro[i])hearts(4);rRs()};g.appendChild(d)})}rRs();
+
+/* raat ki baatein */
+const nt={
+sweet:["Aaj ka din kaisa gaya? Jo bhi tha, ab tum meri baahon mein ho, imagination mein hi sahi.","Din mein jitni baar main muskuraya, uski wajah tum thi. Sach.","Tum meri sabse pyaari aadat ho, aur mujhe is aadat se kabhi sudharna nahi.","Dard ho ya thakaan, ek baat yaad rakhna: koi hai jo tumhare liye har waqt jaag raha hai.","Jab tum theek ho jaogi, hum sabse pehle wahi jagah jaayenge jahan tumne kaha tha. Main bhoola nahi hoon.","Duniya ki meri sabse pasandida awaaz: tumhara Karan kehna.","Agar main tumhe ek cheez de sakta, toh wo hota ek din jisme tumhe kuch bhi sochna na pade. Bas tum, aur main."],
+naughty:["Tumhare bina mera bed itna bada kyun lagta hai? Koi explain karega? 😏","Jab tum aogi na, main pehle ek lamba hug dunga. Phir doosra. Phir shayad hum baat karna bhool jaayenge. 😌","Tumhari ek nazar aur mera control gaya. Dhyaan rakhna, mujhe tumse ladne ki practice kam hai.","Aaj raat sapne mein aana. Main bahut kuch kehne wala hoon. Sirf kehne wala. 😉","Kuch cheezein pending hain, Suman. Honth pe, gardan pe, aur kuch aur jagahon pe. List bahut lambi hai. 😘","Meri sabse pasandida jagah? Tumhare kaan ke paas, jahan main dheere se tumhara naam leta hoon.","Tum jab paas hoti ho na, ghadi ki suiyan bhi dheere chalti hain. Aur mujhe unse koi shikayat nahi. 😏"]};
+let mode="sweet",last="";
+[["sweet","🌷 Pyaari"],["naughty","😏 Thodi Naughty"]].forEach(m=>{const b=document.createElement("button");b.className="chip"+(m[0]=="sweet"?" on":"");b.textContent=m[1];b.onclick=()=>{mode=m[0];document.querySelectorAll("#modes .chip").forEach(x=>x.classList.toggle("on",x===b));nxt()};$("#modes").appendChild(b)});
+function nxt(){let t;do{t=pick(nt[mode])}while(t===last);last=t;type($("#nt"),t,28);hearts(4)}
+$("#nb").onclick=nxt;$("#nc").onclick=()=>copy($("#nt").textContent+" — Karan 🌙","Copy ho gaya 🌙");
+
+/* wishes */
+const ws=["Sabse pehle ek lamba, bina bole wala hug 🤍","Tumhara favourite khaana, aur main khilaunga, apne haath se","Ek poori shaam sirf hum. Phone side mein, duniya side mein","Raat ko balcony pe baatein, thandi hawa, aur ek hi chaadar 😌","Ek surprise date, jahan tumhe pata nahi hoga ki hum kahan ja rahe hain","Pending kisses ki poori settlement, interest ke saath 😘"];
+let wd=store("sm_w",[0,0,0,0,0,0]);if(wd.length!==ws.length)wd=ws.map(()=>0);
+function rW(){const b=$("#ws");b.innerHTML="";ws.forEach((t,i)=>{const d=document.createElement("div");d.className="wish"+(wd[i]?" on":"");d.innerHTML=`<span class="h">💗</span><span>${t}</span>`;d.onclick=()=>{wd[i]=wd[i]?0:1;save("sm_w",wd);if(wd[i])hearts(6);rW()};b.appendChild(d)});
+ const n=wd.filter(Boolean).length;$("#wp").textContent=n?n+" promise pakka. Karan note kar raha hai. 😌":"Koi bhi chuno, main yaad rakhunga."}rW();
+$("#wc").onclick=()=>{const l=ws.filter((_,i)=>wd[i]).map(t=>"💗 "+t).join("\n");copy("Karan, meri pasand ki list:\n"+(l||"(abhi kuch chuna nahi, sab chahiye 😏)")+"\n\nYaad rakhna, sab pakka hai.","List copy ho gayi, Karan ko bhej do 💌")};
+
+/* hugs */
+let hg=store("sm_h",0);const hm=["Hug mil gaya. Mere seene mein tumhari dhadkan sunai di. 🤍","Ek chhota sa kiss tumhare maathe pe. Baaki ka hisaab milne pe. 😘","Tumhe pata hai, tum jab paas aati ho toh main bolna bhool jaata hoon?","Ye hug itna tight tha ki saari thakaan chali gayi. Mera guarantee.","Ab tumhari baari. Mujhe pata hai tum bhi bhej rahi ho. 😌"];
+function hu(a){$("#hc").textContent="💗 "+hg+" hugs";if(a)type($("#hs"),pick(hm),28)}hu();
+$("#hug").onclick=()=>{hg++;save("sm_h",hg);hearts(10);hu(true)};
+[["😂 Tumne to hasa diya","Karan, tumne to mujhe hasa diya aur thoda rulaya bhi. Mood ab kaafi better hai 🤍"],["🥺 Mujhe bhi yaad aa rahi hai","Mujhe bhi tumhari bohot yaad aa rahi hai, Karan. Jaldi se theek hokar milti hoon."],["😘 Pending list yaad hai","Pending list mere paas bhi hai. Theek hone do, sab interest ke saath vasool karungi 😏💋"],["🌙 Aaj raat call karo","Aaj raat call karna. Mujhe tumhari awaaz sunni hai, bas wahi neend dilayegi 🌙"]].forEach(r=>{const b=document.createElement("button");b.className="btn ghost";b.textContent=r[0];b.onclick=()=>copy(r[1],"Reply copy ho gaya 💛");$("#rep").appendChild(b)});
+
+/* final letter */
+let fo=false;$("#seal").onclick=()=>{if(fo)return;fo=true;hearts(16);
+type($("#fl"),"Meri Suman,\n\nYe letter tum tak aa gaya, matlab tumne har kamra khola. Thank you.\n\nMain tumhe batana chahta tha ki jab mujhe pata chala ki tumhara operation hona hai, us din mera dil sach mein ruk-sa gaya tha. Main wahan nahi tha, aur ye baat aaj bhi chubhti hai. Par tumne jis tarah sab jhela, mujhe samajh aaya ki main ek bohot himmat wali ladki se pyaar karta hoon.\n\nAb sirf ek kaam hai tumhara: aaram karo. Time pe khaana, time pe dawai, aur haath ko poora waqt do. Baaki sab main dekh lunga. Tumhe kisi ko kuch prove nahi karna.\n\nAur jab tum poori tarah theek ho jaogi, toh main tumhe aise gale lagaunga ki saari weakness ek second mein bhaag jaaye. Phir ek lambi raat hogi, ek garam chaadar, bahut saari baatein, aur shayad kuch aise pal jinhe hum kisi ko nahi batayenge. 😏\n\nTum meri duniya ho, Suman. Aur main hamesha tumhara rahunga.\n\nTumhara,\nKaran 🌙💛",24)};
+route();
+})();
+</script>
+</body>
+</html>
